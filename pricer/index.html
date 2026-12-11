@@ -17,11 +17,10 @@ body{margin:0;background:#0a0d12}
   .pricer-add-btn{min-height:44px;padding:10px 16px!important;font-size:14px!important}
 }
 </style>
-<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="vendor/react.production.min.js"></script>
+<script src="vendor/react-dom.production.min.js"></script>
 </head><body><div id="root"></div>
-<script type="text/babel">
+<script>
 const { useState, useCallback, useMemo } = React;
 
 // ── Pricing Data ──────────────────────────────────────────────────────────────
@@ -338,141 +337,181 @@ function LocationCard({ index, location, onChange, onRemove, qty }) {
   const belowPatchMin = isPatches && (qty || 1) < PATCH_QTY_TIERS[0];
 
   return (
-    <div style={{
-      background: isFirst ? "linear-gradient(135deg, #1a1f2e 0%, #0f1319 100%)" : "#111318",
-      border: `1px solid ${isFirst ? "#2a3a5c" : "#1e2330"}`,
-      borderRadius: 14,
-      padding: "20px 22px",
-      position: "relative",
-      transition: "all 0.25s ease",
-    }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-          <span style={{
-            background: isFirst ? "#3b82f6" : "#374151",
-            color: "#fff",
-            fontSize: 11,
-            fontWeight: 700,
-            padding: "3px 10px",
-            borderRadius: 6,
-            letterSpacing: "0.05em",
-            fontFamily: "'JetBrains Mono', monospace",
-            whiteSpace: "nowrap",
-          }}>
-            {isFirst ? "PRIMARY" : `LOCATION ${index + 1}`}
-          </span>
-          {isUnavailable && (
-            <span style={{
-              background: "#7f1d1d", color: "#fca5a5", fontSize: 11, fontWeight: 600,
-              padding: "3px 10px", borderRadius: 6, fontFamily: "'DM Sans', sans-serif", whiteSpace: "nowrap",
-            }}>
-              Min qty not met
-            </span>
-          )}
-          {belowPatchMin && (
-            <span style={{
-              background: "#78350f", color: "#fcd34d", fontSize: 11, fontWeight: 600,
-              padding: "3px 10px", borderRadius: 6, fontFamily: "'DM Sans', sans-serif", whiteSpace: "nowrap",
-            }}>
-              Min 25 pcs for patches
-            </span>
-          )}
-        </div>
-        {index > 0 && (
-          <button onClick={onRemove} style={{
-            background: "none", border: "none", color: "#6b7280", cursor: "pointer",
-            fontSize: 18, lineHeight: 1, padding: "2px 6px", borderRadius: 6,
-            transition: "all 0.15s", flexShrink: 0,
-          }}
-            onMouseEnter={e => { e.target.style.color = "#ef4444"; e.target.style.background = "#1f1215"; }}
-            onMouseLeave={e => { e.target.style.color = "#6b7280"; e.target.style.background = "none"; }}
-          >×</button>
-        )}
-      </div>
-
-      {/* Service selector */}
-      <label style={{ display: "block", marginBottom: 6, color: "#9ca3af", fontSize: 12, fontWeight: 500, letterSpacing: "0.04em" }}>
-        Service
-      </label>
-      <div style={{ display: "flex", gap: 5, marginBottom: 14, flexWrap: "wrap" }}>
-        {SERVICE_KEYS.map((key) => (
-          <button
-            key={key}
-            className="pricer-service-btn"
-            onClick={() => handleServiceChange(key)}
-            style={{
-              flex: "1 1 auto",
-              minWidth: 0,
-              padding: "10px 8px",
-              borderRadius: 8,
-              border: serviceKey === key ? "1.5px solid #3b82f6" : "1.5px solid #1e2330",
-              background: serviceKey === key ? "linear-gradient(135deg, #172554, #0f1117)" : "#0a0d12",
-              color: serviceKey === key ? "#93c5fd" : "#6b7280",
-              fontSize: 11,
-              fontWeight: 600,
-              cursor: "pointer",
-              fontFamily: "'DM Sans', sans-serif",
-              transition: "all 0.2s ease",
-              whiteSpace: "nowrap",
-            }}
-          >
-            {SERVICES[key].label}
-          </button>
-        ))}
-      </div>
-
-      {/* Patch Type selector (only for patches) */}
-      {isPatches && (
-        <>
-          <label style={{ display: "block", marginBottom: 6, color: "#9ca3af", fontSize: 12, fontWeight: 500, letterSpacing: "0.04em" }}>
-            Patch Type
-          </label>
-          <select
-            className="pricer-select"
-            value={patchTypeIdx}
-            onChange={e => handlePatchTypeChange(parseInt(e.target.value))}
-            style={{ ...selectStyle, marginBottom: 12 }}
-          >
-            {PATCH_TYPES.map((pt, i) => (
-              <option key={i} value={i}>{pt.label}</option>
-            ))}
-          </select>
-        </>
-      )}
-
-      <label style={{ display: "block", marginBottom: 6, color: "#9ca3af", fontSize: 12, fontWeight: 500, letterSpacing: "0.04em" }}>
-        {isPatches ? "Patch Size" : "Decoration Type"}
-      </label>
-      <select
-        className="pricer-select"
-        value={optionIdx}
-        onChange={e => onChange({ ...location, optionIdx: parseInt(e.target.value) })}
-        style={selectStyle}
-      >
-        {table.options.map((opt, i) => (
-          <option key={i} value={i}>{opt}</option>
-        ))}
-      </select>
-
-      <div style={{
+    React.createElement("div", {
+      style: {
+        background: isFirst ? "linear-gradient(135deg, #1a1f2e 0%, #0f1319 100%)" : "#111318",
+        border: `1px solid ${isFirst ? "#2a3a5c" : "#1e2330"}`,
+        borderRadius: 14,
+        padding: "20px 22px",
+        position: "relative",
+        transition: "all 0.25s ease"
+      }
+    }, React.createElement("div", {
+      style: {
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        marginBottom: 16
+      }
+    }, React.createElement("div", {
+      style: {
+        display: "flex",
+        alignItems: "center",
+        gap: 10,
+        flexWrap: "wrap"
+      }
+    }, React.createElement("span", {
+      style: {
+        background: isFirst ? "#3b82f6" : "#374151",
+        color: "#fff",
+        fontSize: 11,
+        fontWeight: 700,
+        padding: "3px 10px",
+        borderRadius: 6,
+        letterSpacing: "0.05em",
+        fontFamily: "'JetBrains Mono', monospace",
+        whiteSpace: "nowrap"
+      }
+    }, isFirst ? "PRIMARY" : `LOCATION ${index + 1}`), isUnavailable && React.createElement("span", {
+      style: {
+        background: "#7f1d1d",
+        color: "#fca5a5",
+        fontSize: 11,
+        fontWeight: 600,
+        padding: "3px 10px",
+        borderRadius: 6,
+        fontFamily: "'DM Sans', sans-serif",
+        whiteSpace: "nowrap"
+      }
+    }, "Min qty not met"), belowPatchMin && React.createElement("span", {
+      style: {
+        background: "#78350f",
+        color: "#fcd34d",
+        fontSize: 11,
+        fontWeight: 600,
+        padding: "3px 10px",
+        borderRadius: 6,
+        fontFamily: "'DM Sans', sans-serif",
+        whiteSpace: "nowrap"
+      }
+    }, "Min 25 pcs for patches")), index > 0 && React.createElement("button", {
+      onClick: onRemove,
+      style: {
+        background: "none",
+        border: "none",
+        color: "#6b7280",
+        cursor: "pointer",
+        fontSize: 18,
+        lineHeight: 1,
+        padding: "2px 6px",
+        borderRadius: 6,
+        transition: "all 0.15s",
+        flexShrink: 0
+      },
+      onMouseEnter: e => {
+        e.target.style.color = "#ef4444";
+        e.target.style.background = "#1f1215";
+      },
+      onMouseLeave: e => {
+        e.target.style.color = "#6b7280";
+        e.target.style.background = "none";
+      }
+    }, "\xD7")), React.createElement("label", {
+      style: {
+        display: "block",
+        marginBottom: 6,
+        color: "#9ca3af",
+        fontSize: 12,
+        fontWeight: 500,
+        letterSpacing: "0.04em"
+      }
+    }, "Service"), React.createElement("div", {
+      style: {
+        display: "flex",
+        gap: 5,
+        marginBottom: 14,
+        flexWrap: "wrap"
+      }
+    }, SERVICE_KEYS.map(key => React.createElement("button", {
+      key: key,
+      className: "pricer-service-btn",
+      onClick: () => handleServiceChange(key),
+      style: {
+        flex: "1 1 auto",
+        minWidth: 0,
+        padding: "10px 8px",
+        borderRadius: 8,
+        border: serviceKey === key ? "1.5px solid #3b82f6" : "1.5px solid #1e2330",
+        background: serviceKey === key ? "linear-gradient(135deg, #172554, #0f1117)" : "#0a0d12",
+        color: serviceKey === key ? "#93c5fd" : "#6b7280",
+        fontSize: 11,
+        fontWeight: 600,
+        cursor: "pointer",
+        fontFamily: "'DM Sans', sans-serif",
+        transition: "all 0.2s ease",
+        whiteSpace: "nowrap"
+      }
+    }, SERVICES[key].label))), isPatches && React.createElement(React.Fragment, null, React.createElement("label", {
+      style: {
+        display: "block",
+        marginBottom: 6,
+        color: "#9ca3af",
+        fontSize: 12,
+        fontWeight: 500,
+        letterSpacing: "0.04em"
+      }
+    }, "Patch Type"), React.createElement("select", {
+      className: "pricer-select",
+      value: patchTypeIdx,
+      onChange: e => handlePatchTypeChange(parseInt(e.target.value)),
+      style: {
+        ...selectStyle,
+        marginBottom: 12
+      }
+    }, PATCH_TYPES.map((pt, i) => React.createElement("option", {
+      key: i,
+      value: i
+    }, pt.label)))), React.createElement("label", {
+      style: {
+        display: "block",
+        marginBottom: 6,
+        color: "#9ca3af",
+        fontSize: 12,
+        fontWeight: 500,
+        letterSpacing: "0.04em"
+      }
+    }, isPatches ? "Patch Size" : "Decoration Type"), React.createElement("select", {
+      className: "pricer-select",
+      value: optionIdx,
+      onChange: e => onChange({
+        ...location,
+        optionIdx: parseInt(e.target.value)
+      }),
+      style: selectStyle
+    }, table.options.map((opt, i) => React.createElement("option", {
+      key: i,
+      value: i
+    }, opt))), React.createElement("div", {
+      style: {
         marginTop: 14,
         display: "flex",
         justifyContent: "space-between",
-        alignItems: "baseline",
-      }}>
-        <span style={{ color: "#6b7280", fontSize: 12, fontWeight: 500 }}>
-          {isPatches ? "Patch cost / unit" : "Decoration cost / unit"}
-        </span>
-        <span style={{
-          color: isUnavailable ? "#ef4444" : belowPatchMin ? "#fcd34d" : "#34d399",
-          fontSize: 20,
-          fontWeight: 700,
-          fontFamily: "'JetBrains Mono', monospace",
-        }}>
-          {formatCurrency(decoPrice)}
-        </span>
-      </div>
-    </div>
+        alignItems: "baseline"
+      }
+    }, React.createElement("span", {
+      style: {
+        color: "#6b7280",
+        fontSize: 12,
+        fontWeight: 500
+      }
+    }, isPatches ? "Patch cost / unit" : "Decoration cost / unit"), React.createElement("span", {
+      style: {
+        color: isUnavailable ? "#ef4444" : belowPatchMin ? "#fcd34d" : "#34d399",
+        fontSize: 20,
+        fontWeight: 700,
+        fontFamily: "'JetBrains Mono', monospace"
+      }
+    }, formatCurrency(decoPrice))))
   );
 }
 
@@ -565,329 +604,438 @@ function AutoPricer() {
   }, [productPrice, qty, locations]);
 
   return (
-    <>
-      <link href={FONT_URL} rel="stylesheet" />
-      <div style={{
+    React.createElement(React.Fragment, null, React.createElement("link", {
+      href: FONT_URL,
+      rel: "stylesheet"
+    }), React.createElement("div", {
+      style: {
         minHeight: "100vh",
         background: "#08090c",
         fontFamily: "'DM Sans', sans-serif",
         color: "#e5e7eb",
-        padding: "32px 16px",
-      }}>
-        <div style={{ maxWidth: 920, margin: "0 auto" }}>
-          {/* Header */}
-          <div style={{ marginBottom: 36, textAlign: "center" }}>
-            <div style={{
-              display: "inline-block",
-              background: "linear-gradient(135deg, #3b82f6, #8b5cf6)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              fontSize: 11,
-              fontWeight: 700,
-              letterSpacing: "0.15em",
-              textTransform: "uppercase",
-              marginBottom: 8,
-              fontFamily: "'JetBrains Mono', monospace",
-            }}>
-              PTVO AUTO PRICER
-            </div>
-            <h1 style={{
-              fontSize: 32,
-              fontWeight: 700,
-              color: "#f9fafb",
-              margin: "4px 0 8px",
-              letterSpacing: "-0.02em",
-            }}>
-              Instant Decoration Pricing
-            </h1>
-            <p style={{ color: "#6b7280", fontSize: 14, margin: 0 }}>
-              Enter product details and imprint locations to generate pricing
-            </p>
-            <a href="../" style={{
-              display: "inline-block",
-              marginTop: 16,
-              color: "#6b7280",
-              fontSize: 13,
-              fontWeight: 600,
-              textDecoration: "none",
-            }}>
-              ← Projects
-            </a>
-          </div>
-
-          <div className="pricer-grid">
-            {/* LEFT: Inputs */}
-            <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-              {/* Product Price + Qty */}
-              <div style={{
-                background: "#0f1117",
-                border: "1px solid #1e2330",
-                borderRadius: 16,
-                padding: 22,
-                display: "flex",
-                gap: 16,
-              }}>
-                <div style={{ flex: 1 }}>
-                  <label style={{ display: "block", color: "#9ca3af", fontSize: 12, fontWeight: 500, letterSpacing: "0.04em", marginBottom: 8 }}>
-                    PRODUCT COST
-                  </label>
-                  <div style={{ position: "relative" }}>
-                    <span style={{
-                      position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)",
-                      color: "#4b5563", fontSize: 16, fontWeight: 600, pointerEvents: "none",
-                    }}>$</span>
-                    <input
-                      className="pricer-input"
-                      type="number"
-                      inputMode="decimal"
-                      placeholder="0.00"
-                      value={productPrice}
-                      onChange={e => setProductPrice(e.target.value)}
-                      step="0.01"
-                      min="0"
-                      style={{
-                        width: "100%",
-                        background: "#0a0d12",
-                        border: "1px solid #1e2330",
-                        borderRadius: 8,
-                        color: "#f9fafb",
-                        padding: "12px 12px 12px 28px",
-                        fontSize: 16,
-                        fontFamily: "'JetBrains Mono', monospace",
-                        fontWeight: 600,
-                        outline: "none",
-                        boxSizing: "border-box",
-                      }}
-                    />
-                  </div>
-                </div>
-                <div style={{ flex: 1 }}>
-                  <label style={{ display: "block", color: "#9ca3af", fontSize: 12, fontWeight: 500, letterSpacing: "0.04em", marginBottom: 8 }}>
-                    QUANTITY
-                  </label>
-                  <input
-                    className="pricer-input"
-                    type="number"
-                    inputMode="numeric"
-                    placeholder="0"
-                    value={qty}
-                    onChange={e => setQty(e.target.value)}
-                    min="1"
-                    style={{
-                      width: "100%",
-                      background: "#0a0d12",
-                      border: "1px solid #1e2330",
-                      borderRadius: 8,
-                      color: "#f9fafb",
-                      padding: "12px 12px",
-                      fontSize: 16,
-                      fontFamily: "'JetBrains Mono', monospace",
-                      fontWeight: 600,
-                      outline: "none",
-                      boxSizing: "border-box",
-                    }}
-                  />
-                </div>
-              </div>
-
-              {/* Imprint Locations */}
-              <div>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
-                  <span style={{ color: "#9ca3af", fontSize: 12, fontWeight: 500, letterSpacing: "0.04em" }}>
-                    IMPRINT LOCATIONS ({locations.length}/4)
-                  </span>
-                  {locations.length < 4 && (
-                    <button onClick={addLocation} className="pricer-add-btn" style={{
-                      background: "none",
-                      border: "1px dashed #2a3a5c",
-                      borderRadius: 8,
-                      color: "#3b82f6",
-                      fontSize: 12,
-                      fontWeight: 600,
-                      padding: "8px 16px",
-                      cursor: "pointer",
-                      fontFamily: "'DM Sans', sans-serif",
-                      transition: "all 0.15s",
-                    }}
-                      onMouseEnter={e => { e.target.style.borderColor = "#3b82f6"; e.target.style.background = "#0c1629"; }}
-                      onMouseLeave={e => { e.target.style.borderColor = "#2a3a5c"; e.target.style.background = "none"; }}
-                    >
-                      + Add Location
-                    </button>
-                  )}
-                </div>
-                <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                  {locations.map((loc, i) => (
-                    <LocationCard
-                      key={i}
-                      index={i}
-                      location={loc}
-                      onChange={val => updateLocation(i, val)}
-                      onRemove={() => removeLocation(i)}
-                      qty={parseInt(qty) || 1}
-                    />
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* RIGHT: Results */}
-            <div className="pricer-results">
-              {pricing ? (
-                <div style={{
-                  background: "linear-gradient(160deg, #111827 0%, #0a0d14 60%, #0c1222 100%)",
-                  border: "1px solid #1e2330",
-                  borderRadius: 20,
-                  padding: 28,
-                  overflow: "hidden",
-                  position: "relative",
-                }}>
-                  <div style={{
-                    position: "absolute", top: -60, right: -60, width: 200, height: 200,
-                    background: "radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 70%)",
-                    pointerEvents: "none",
-                  }} />
-
-                  <div style={{
-                    fontSize: 12, fontWeight: 600, color: "#6b7280", letterSpacing: "0.08em",
-                    marginBottom: 20, fontFamily: "'JetBrains Mono', monospace",
-                  }}>
-                    PRICE SUMMARY
-                  </div>
-
-                  {/* Big price */}
-                  <div style={{ textAlign: "center", padding: "20px 0 28px", borderBottom: "1px solid #1e2330" }}>
-                    <div style={{ color: "#6b7280", fontSize: 12, fontWeight: 500, marginBottom: 4 }}>Per Unit Price</div>
-                    <div style={{
-                      fontSize: 48, fontWeight: 700, fontFamily: "'JetBrains Mono', monospace",
-                      background: "linear-gradient(135deg, #60a5fa, #34d399)",
-                      WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent",
-                      letterSpacing: "-0.03em", lineHeight: 1.1,
-                    }}>
-                      {formatCurrency(pricing.unitPrice)}
-                    </div>
-                    <div style={{ color: "#4b5563", fontSize: 12, marginTop: 6, fontFamily: "'JetBrains Mono', monospace" }}>
-                      {pricing.tierLabel}
-                    </div>
-                  </div>
-
-                  {/* Total */}
-                  <div style={{
-                    display: "flex", justifyContent: "space-between", alignItems: "baseline",
-                    padding: "18px 0", borderBottom: "1px solid #1e2330",
-                  }}>
-                    <span style={{ color: "#9ca3af", fontSize: 14, fontWeight: 500 }}>Total ({pricing.quantity} pcs)</span>
-                    <span style={{
-                      fontSize: 26, fontWeight: 700, color: "#f9fafb", fontFamily: "'JetBrains Mono', monospace",
-                    }}>
-                      {formatCurrency(pricing.totalPrice)}
-                    </span>
-                  </div>
-
-                  {/* Breakdown */}
-                  <div style={{ paddingTop: 18 }}>
-                    <div style={{
-                      fontSize: 11, fontWeight: 600, color: "#4b5563", letterSpacing: "0.08em",
-                      marginBottom: 14, fontFamily: "'JetBrains Mono', monospace",
-                    }}>
-                      BREAKDOWN
-                    </div>
-
-                    <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                      <div style={{
-                        display: "flex", justifyContent: "space-between",
-                        background: "#0a0d12", borderRadius: 10, padding: "12px 14px",
-                      }}>
-                        <div>
-                          <div style={{ color: "#9ca3af", fontSize: 12, fontWeight: 500 }}>Product Cost</div>
-                          <div style={{ color: "#6b7280", fontSize: 11, marginTop: 2 }}>
-                            {pricing.storeMinApplied
-                              ? `${formatCurrency(parseFloat(productPrice))} + $5.00 min markup`
-                              : `${formatCurrency(parseFloat(productPrice))} × ${(pricing.markup * 100).toFixed(0)}% markup`
-                            }
-                          </div>
-                          {pricing.storeMinApplied && (
-                            <div style={{ color: "#f59e0b", fontSize: 10, marginTop: 3, fontFamily: "'JetBrains Mono', monospace" }}>
-                              $5.00 min applied (markup was {formatCurrency(parseFloat(productPrice) * pricing.markup - parseFloat(productPrice))})
-                            </div>
-                          )}
-                        </div>
-                        <div style={{
-                          color: "#e5e7eb", fontSize: 16, fontWeight: 600,
-                          fontFamily: "'JetBrains Mono', monospace", alignSelf: "center",
-                        }}>
-                          {formatCurrency(pricing.markedUpProduct)}
-                        </div>
-                      </div>
-
-                      {pricing.locationBreakdown.map((lb, i) => (
-                        <div key={i} style={{
-                          display: "flex", justifyContent: "space-between",
-                          background: "#0a0d12", borderRadius: 10, padding: "12px 14px",
-                        }}>
-                          <div>
-                            <div style={{ color: "#9ca3af", fontSize: 12, fontWeight: 500 }}>
-                              {lb.isFirst ? "Primary" : `Location ${i + 1}`}
-                            </div>
-                            <div style={{ color: "#6b7280", fontSize: 11, marginTop: 2 }}>
-                              {lb.serviceName} — {lb.label}
-                            </div>
-                          </div>
-                          <div style={{
-                            color: lb.isUnavailable ? "#ef4444" : "#34d399",
-                            fontSize: 16, fontWeight: 600,
-                            fontFamily: "'JetBrains Mono', monospace", alignSelf: "center",
-                          }}>
-                            +{formatCurrency(lb.decoPrice)}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Formula */}
-                    <div style={{
-                      marginTop: 18, padding: "10px 14px", background: "#0a0d12",
-                      borderRadius: 10, border: "1px dashed #1e2330",
-                    }}>
-                      <div style={{
-                        color: "#4b5563", fontSize: 11, fontFamily: "'JetBrains Mono', monospace", lineHeight: 1.6,
-                      }}>
-                        <span style={{ color: "#6b7280" }}>formula:</span> {pricing.storeMinApplied ? "(product + $5.00 min)" : "(product × markup)"} + decoration costs<br />
-                        <span style={{ color: "#6b7280" }}>calc:</span> {pricing.storeMinApplied
-                          ? `(${formatCurrency(parseFloat(productPrice))} + $5.00)`
-                          : `(${formatCurrency(parseFloat(productPrice))} × ${(pricing.markup * 100).toFixed(0)}%)`
-                        } + {formatCurrency(pricing.totalDecoPerUnit)} = <span style={{ color: "#93c5fd" }}>{formatCurrency(pricing.unitPrice)}</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ) : (
-                <div style={{
-                  background: "#0f1117", border: "1px dashed #1e2330", borderRadius: 20,
-                  padding: "80px 40px", textAlign: "center",
-                }}>
-                  <div style={{ fontSize: 40, marginBottom: 16, opacity: 0.3 }}>📊</div>
-                  <div style={{ color: "#4b5563", fontSize: 15, fontWeight: 500 }}>
-                    Enter product cost and quantity<br />to generate pricing
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-          <p style={{
-            marginTop: 28,
-            textAlign: "center",
-            color: "#4b5563",
-            fontSize: 11,
-            fontFamily: "'JetBrains Mono', monospace",
-          }}>
-            Prices synced to Printavo matrices 9/28/2026
-          </p>
-        </div>
-      </div>
-    </>
+        padding: "32px 16px"
+      }
+    }, React.createElement("div", {
+      style: {
+        maxWidth: 920,
+        margin: "0 auto"
+      }
+    }, React.createElement("div", {
+      style: {
+        marginBottom: 36,
+        textAlign: "center"
+      }
+    }, React.createElement("div", {
+      style: {
+        display: "inline-block",
+        background: "linear-gradient(135deg, #3b82f6, #8b5cf6)",
+        WebkitBackgroundClip: "text",
+        WebkitTextFillColor: "transparent",
+        fontSize: 11,
+        fontWeight: 700,
+        letterSpacing: "0.15em",
+        textTransform: "uppercase",
+        marginBottom: 8,
+        fontFamily: "'JetBrains Mono', monospace"
+      }
+    }, "PTVO AUTO PRICER"), React.createElement("h1", {
+      style: {
+        fontSize: 32,
+        fontWeight: 700,
+        color: "#f9fafb",
+        margin: "4px 0 8px",
+        letterSpacing: "-0.02em"
+      }
+    }, "Instant Decoration Pricing"), React.createElement("p", {
+      style: {
+        color: "#6b7280",
+        fontSize: 14,
+        margin: 0
+      }
+    }, "Enter product details and imprint locations to generate pricing"), React.createElement("a", {
+      href: "../",
+      style: {
+        display: "inline-block",
+        marginTop: 16,
+        color: "#6b7280",
+        fontSize: 13,
+        fontWeight: 600,
+        textDecoration: "none"
+      }
+    }, "\u2190 Projects")), React.createElement("div", {
+      className: "pricer-grid"
+    }, React.createElement("div", {
+      style: {
+        display: "flex",
+        flexDirection: "column",
+        gap: 20
+      }
+    }, React.createElement("div", {
+      style: {
+        background: "#0f1117",
+        border: "1px solid #1e2330",
+        borderRadius: 16,
+        padding: 22,
+        display: "flex",
+        gap: 16
+      }
+    }, React.createElement("div", {
+      style: {
+        flex: 1
+      }
+    }, React.createElement("label", {
+      style: {
+        display: "block",
+        color: "#9ca3af",
+        fontSize: 12,
+        fontWeight: 500,
+        letterSpacing: "0.04em",
+        marginBottom: 8
+      }
+    }, "PRODUCT COST"), React.createElement("div", {
+      style: {
+        position: "relative"
+      }
+    }, React.createElement("span", {
+      style: {
+        position: "absolute",
+        left: 12,
+        top: "50%",
+        transform: "translateY(-50%)",
+        color: "#4b5563",
+        fontSize: 16,
+        fontWeight: 600,
+        pointerEvents: "none"
+      }
+    }, "$"), React.createElement("input", {
+      className: "pricer-input",
+      type: "number",
+      inputMode: "decimal",
+      placeholder: "0.00",
+      value: productPrice,
+      onChange: e => setProductPrice(e.target.value),
+      step: "0.01",
+      min: "0",
+      style: {
+        width: "100%",
+        background: "#0a0d12",
+        border: "1px solid #1e2330",
+        borderRadius: 8,
+        color: "#f9fafb",
+        padding: "12px 12px 12px 28px",
+        fontSize: 16,
+        fontFamily: "'JetBrains Mono', monospace",
+        fontWeight: 600,
+        outline: "none",
+        boxSizing: "border-box"
+      }
+    }))), React.createElement("div", {
+      style: {
+        flex: 1
+      }
+    }, React.createElement("label", {
+      style: {
+        display: "block",
+        color: "#9ca3af",
+        fontSize: 12,
+        fontWeight: 500,
+        letterSpacing: "0.04em",
+        marginBottom: 8
+      }
+    }, "QUANTITY"), React.createElement("input", {
+      className: "pricer-input",
+      type: "number",
+      inputMode: "numeric",
+      placeholder: "0",
+      value: qty,
+      onChange: e => setQty(e.target.value),
+      min: "1",
+      style: {
+        width: "100%",
+        background: "#0a0d12",
+        border: "1px solid #1e2330",
+        borderRadius: 8,
+        color: "#f9fafb",
+        padding: "12px 12px",
+        fontSize: 16,
+        fontFamily: "'JetBrains Mono', monospace",
+        fontWeight: 600,
+        outline: "none",
+        boxSizing: "border-box"
+      }
+    }))), React.createElement("div", null, React.createElement("div", {
+      style: {
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        marginBottom: 12
+      }
+    }, React.createElement("span", {
+      style: {
+        color: "#9ca3af",
+        fontSize: 12,
+        fontWeight: 500,
+        letterSpacing: "0.04em"
+      }
+    }, "IMPRINT LOCATIONS (", locations.length, "/4)"), locations.length < 4 && React.createElement("button", {
+      onClick: addLocation,
+      className: "pricer-add-btn",
+      style: {
+        background: "none",
+        border: "1px dashed #2a3a5c",
+        borderRadius: 8,
+        color: "#3b82f6",
+        fontSize: 12,
+        fontWeight: 600,
+        padding: "8px 16px",
+        cursor: "pointer",
+        fontFamily: "'DM Sans', sans-serif",
+        transition: "all 0.15s"
+      },
+      onMouseEnter: e => {
+        e.target.style.borderColor = "#3b82f6";
+        e.target.style.background = "#0c1629";
+      },
+      onMouseLeave: e => {
+        e.target.style.borderColor = "#2a3a5c";
+        e.target.style.background = "none";
+      }
+    }, "+ Add Location")), React.createElement("div", {
+      style: {
+        display: "flex",
+        flexDirection: "column",
+        gap: 10
+      }
+    }, locations.map((loc, i) => React.createElement(LocationCard, {
+      key: i,
+      index: i,
+      location: loc,
+      onChange: val => updateLocation(i, val),
+      onRemove: () => removeLocation(i),
+      qty: parseInt(qty) || 1
+    }))))), React.createElement("div", {
+      className: "pricer-results"
+    }, pricing ? React.createElement("div", {
+      style: {
+        background: "linear-gradient(160deg, #111827 0%, #0a0d14 60%, #0c1222 100%)",
+        border: "1px solid #1e2330",
+        borderRadius: 20,
+        padding: 28,
+        overflow: "hidden",
+        position: "relative"
+      }
+    }, React.createElement("div", {
+      style: {
+        position: "absolute",
+        top: -60,
+        right: -60,
+        width: 200,
+        height: 200,
+        background: "radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 70%)",
+        pointerEvents: "none"
+      }
+    }), React.createElement("div", {
+      style: {
+        fontSize: 12,
+        fontWeight: 600,
+        color: "#6b7280",
+        letterSpacing: "0.08em",
+        marginBottom: 20,
+        fontFamily: "'JetBrains Mono', monospace"
+      }
+    }, "PRICE SUMMARY"), React.createElement("div", {
+      style: {
+        textAlign: "center",
+        padding: "20px 0 28px",
+        borderBottom: "1px solid #1e2330"
+      }
+    }, React.createElement("div", {
+      style: {
+        color: "#6b7280",
+        fontSize: 12,
+        fontWeight: 500,
+        marginBottom: 4
+      }
+    }, "Per Unit Price"), React.createElement("div", {
+      style: {
+        fontSize: 48,
+        fontWeight: 700,
+        fontFamily: "'JetBrains Mono', monospace",
+        background: "linear-gradient(135deg, #60a5fa, #34d399)",
+        WebkitBackgroundClip: "text",
+        WebkitTextFillColor: "transparent",
+        letterSpacing: "-0.03em",
+        lineHeight: 1.1
+      }
+    }, formatCurrency(pricing.unitPrice)), React.createElement("div", {
+      style: {
+        color: "#4b5563",
+        fontSize: 12,
+        marginTop: 6,
+        fontFamily: "'JetBrains Mono', monospace"
+      }
+    }, pricing.tierLabel)), React.createElement("div", {
+      style: {
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "baseline",
+        padding: "18px 0",
+        borderBottom: "1px solid #1e2330"
+      }
+    }, React.createElement("span", {
+      style: {
+        color: "#9ca3af",
+        fontSize: 14,
+        fontWeight: 500
+      }
+    }, "Total (", pricing.quantity, " pcs)"), React.createElement("span", {
+      style: {
+        fontSize: 26,
+        fontWeight: 700,
+        color: "#f9fafb",
+        fontFamily: "'JetBrains Mono', monospace"
+      }
+    }, formatCurrency(pricing.totalPrice))), React.createElement("div", {
+      style: {
+        paddingTop: 18
+      }
+    }, React.createElement("div", {
+      style: {
+        fontSize: 11,
+        fontWeight: 600,
+        color: "#4b5563",
+        letterSpacing: "0.08em",
+        marginBottom: 14,
+        fontFamily: "'JetBrains Mono', monospace"
+      }
+    }, "BREAKDOWN"), React.createElement("div", {
+      style: {
+        display: "flex",
+        flexDirection: "column",
+        gap: 10
+      }
+    }, React.createElement("div", {
+      style: {
+        display: "flex",
+        justifyContent: "space-between",
+        background: "#0a0d12",
+        borderRadius: 10,
+        padding: "12px 14px"
+      }
+    }, React.createElement("div", null, React.createElement("div", {
+      style: {
+        color: "#9ca3af",
+        fontSize: 12,
+        fontWeight: 500
+      }
+    }, "Product Cost"), React.createElement("div", {
+      style: {
+        color: "#6b7280",
+        fontSize: 11,
+        marginTop: 2
+      }
+    }, pricing.storeMinApplied ? `${formatCurrency(parseFloat(productPrice))} + $5.00 min markup` : `${formatCurrency(parseFloat(productPrice))} × ${(pricing.markup * 100).toFixed(0)}% markup`), pricing.storeMinApplied && React.createElement("div", {
+      style: {
+        color: "#f59e0b",
+        fontSize: 10,
+        marginTop: 3,
+        fontFamily: "'JetBrains Mono', monospace"
+      }
+    }, "$5.00 min applied (markup was ", formatCurrency(parseFloat(productPrice) * pricing.markup - parseFloat(productPrice)), ")")), React.createElement("div", {
+      style: {
+        color: "#e5e7eb",
+        fontSize: 16,
+        fontWeight: 600,
+        fontFamily: "'JetBrains Mono', monospace",
+        alignSelf: "center"
+      }
+    }, formatCurrency(pricing.markedUpProduct))), pricing.locationBreakdown.map((lb, i) => React.createElement("div", {
+      key: i,
+      style: {
+        display: "flex",
+        justifyContent: "space-between",
+        background: "#0a0d12",
+        borderRadius: 10,
+        padding: "12px 14px"
+      }
+    }, React.createElement("div", null, React.createElement("div", {
+      style: {
+        color: "#9ca3af",
+        fontSize: 12,
+        fontWeight: 500
+      }
+    }, lb.isFirst ? "Primary" : `Location ${i + 1}`), React.createElement("div", {
+      style: {
+        color: "#6b7280",
+        fontSize: 11,
+        marginTop: 2
+      }
+    }, lb.serviceName, " \u2014 ", lb.label)), React.createElement("div", {
+      style: {
+        color: lb.isUnavailable ? "#ef4444" : "#34d399",
+        fontSize: 16,
+        fontWeight: 600,
+        fontFamily: "'JetBrains Mono', monospace",
+        alignSelf: "center"
+      }
+    }, "+", formatCurrency(lb.decoPrice))))), React.createElement("div", {
+      style: {
+        marginTop: 18,
+        padding: "10px 14px",
+        background: "#0a0d12",
+        borderRadius: 10,
+        border: "1px dashed #1e2330"
+      }
+    }, React.createElement("div", {
+      style: {
+        color: "#4b5563",
+        fontSize: 11,
+        fontFamily: "'JetBrains Mono', monospace",
+        lineHeight: 1.6
+      }
+    }, React.createElement("span", {
+      style: {
+        color: "#6b7280"
+      }
+    }, "formula:"), " ", pricing.storeMinApplied ? "(product + $5.00 min)" : "(product × markup)", " + decoration costs", React.createElement("br", null), React.createElement("span", {
+      style: {
+        color: "#6b7280"
+      }
+    }, "calc:"), " ", pricing.storeMinApplied ? `(${formatCurrency(parseFloat(productPrice))} + $5.00)` : `(${formatCurrency(parseFloat(productPrice))} × ${(pricing.markup * 100).toFixed(0)}%)`, " + ", formatCurrency(pricing.totalDecoPerUnit), " = ", React.createElement("span", {
+      style: {
+        color: "#93c5fd"
+      }
+    }, formatCurrency(pricing.unitPrice)))))) : React.createElement("div", {
+      style: {
+        background: "#0f1117",
+        border: "1px dashed #1e2330",
+        borderRadius: 20,
+        padding: "80px 40px",
+        textAlign: "center"
+      }
+    }, React.createElement("div", {
+      style: {
+        fontSize: 40,
+        marginBottom: 16,
+        opacity: 0.3
+      }
+    }, "\uD83D\uDCCA"), React.createElement("div", {
+      style: {
+        color: "#4b5563",
+        fontSize: 15,
+        fontWeight: 500
+      }
+    }, "Enter product cost and quantity", React.createElement("br", null), "to generate pricing")))), React.createElement("p", {
+      style: {
+        marginTop: 28,
+        textAlign: "center",
+        color: "#4b5563",
+        fontSize: 11,
+        fontFamily: "'JetBrains Mono', monospace"
+      }
+    }, "Prices synced to Printavo matrices 9/28/2026"))))
   );
 }
 
-ReactDOM.createRoot(document.getElementById("root")).render(<AutoPricer />);
+ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(AutoPricer, null));
 </script></body></html>
