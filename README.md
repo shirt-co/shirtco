@@ -62,7 +62,7 @@ QR codes embed item details, so phones do not need a shared login. Board state c
 
 ## Auto Pricer
 
-Shop-floor decoration pricing from blank cost, quantity, and imprint locations. Pricing tables and markup math live in `pricer/index.html` (screen print, embroidery, DTF, store, and patches). On phones the layout stacks to one column and the results panel is not sticky.
+Shop-floor decoration pricing from blank cost, quantity, and imprint locations. Pricing tables and markup math live in `pricer/index.html` (screen print, embroidery, DTF, store, and patches). On phones the layout stacks to one column and the results panel is not sticky. React 18.3.1 is vendored in `pricer/vendor/` and the page is plain JavaScript (`React.createElement`, no JSX), so it loads no scripts from a CDN and needs no in-browser compiler.
 
 ## Run locally
 
