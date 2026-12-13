@@ -11,6 +11,11 @@ const STATUSES = {
 const main = document.querySelector("#main");
 const toastEl = document.querySelector("#toast");
 
+// GitHub Pages cannot send frame-ancestors / X-Frame-Options, so a page that
+// another site embeds must refuse to act on clicks itself. Sandboxed frames can
+// block top navigation, so frame-busting alone is not enough.
+const framed = window.top !== window.self;
+
 let settings = loadSettings();
 let state = loadState();
 let draft = loadDraft();
@@ -32,6 +37,7 @@ function loadSettings() {
 }
 
 function saveSettings() {
+  if (framed) return;
   localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
 }
 
@@ -47,6 +53,7 @@ function loadState() {
 }
 
 function saveState() {
+  if (framed) return;
   localStorage.setItem(ORDERS_KEY, JSON.stringify(state));
 }
 
@@ -61,6 +68,7 @@ function loadDraft() {
 }
 
 function saveDraft() {
+  if (framed) return;
   localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
 }
 
@@ -133,6 +141,7 @@ function copyText(text) {
 }
 
 function openMailto(order) {
+  if (framed) return;
   const priced = order.pricing || TP.priceOrder(order, settings);
   const subject = encodeURIComponent(
     `[Transfer order] ${order.id}${order.partnerOrderId ? ` · ${order.partnerOrderId}` : ""}`
@@ -789,5 +798,26 @@ async function loadSample() {
   }
 }
 
-window.addEventListener("hashchange", render);
-render();
+function refuseFramedUse() {
+  const link = document.createElement("a");
+  link.href = `${location.origin}${location.pathname}`;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.className = "button primary";
+  link.textContent = "Open Transfer Orders";
+  const heading = document.createElement("h1");
+  heading.textContent = "Open Transfer Orders in its own tab";
+  const text = document.createElement("p");
+  text.textContent = "This page can't be used inside another website.";
+  const shell = document.createElement("main");
+  shell.className = "app-shell";
+  shell.append(heading, text, link);
+  document.body.replaceChildren(shell);
+}
+
+if (framed) {
+  refuseFramedUse();
+} else {
+  window.addEventListener("hashchange", render);
+  render();
+}

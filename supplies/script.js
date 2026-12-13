@@ -77,8 +77,13 @@ const supplyForm = document.querySelector("#supplyForm");
 const toastEl = document.querySelector("#toast");
 const addSupplyBtn = document.querySelector("#addSupplyBtn");
 
-let state = loadState();
-let settings = loadSettings();
+// GitHub Pages cannot send frame-ancestors / X-Frame-Options, so a page that
+// another site embeds must refuse to act on clicks itself. Sandboxed frames can
+// block top navigation, so frame-busting alone is not enough.
+const framed = window.top !== window.self;
+
+let state = framed ? { supplies: [] } : loadState();
+let settings = framed ? { notifyEmail: "", teamName: "Ops" } : loadSettings();
 let toastTimer = null;
 let editingId = null;
 
@@ -105,6 +110,7 @@ function loadState() {
 }
 
 function saveState() {
+  if (framed) return;
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
 
@@ -119,6 +125,7 @@ function loadSettings() {
 }
 
 function saveSettings() {
+  if (framed) return;
   localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
 }
 
@@ -678,6 +685,7 @@ function renderReorder(id, params = {}) {
 }
 
 function openMailto(item) {
+  if (framed) return;
   const email = settings.notifyEmail || "";
   const subject = encodeURIComponent(`[Reorder] ${item.name} (${item.sku})`);
   const body = encodeURIComponent(
@@ -765,7 +773,7 @@ function openSupplyModal(id = null) {
   document.querySelector("#fieldName").focus();
 }
 
-supplyForm.addEventListener("submit", (e) => {
+function handleSupplySubmit(e) {
   const submitter = e.submitter;
   if (submitter?.value === "cancel") {
     return;
@@ -800,15 +808,40 @@ supplyForm.addEventListener("submit", (e) => {
   supplyModal.close();
   editingId = null;
   render();
-});
+}
 
-addSupplyBtn.addEventListener("click", () => openSupplyModal());
+function refuseFramedUse() {
+  const link = document.createElement("a");
+  link.href = `${location.origin}${location.pathname}`;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.className = "button primary";
+  link.textContent = "Open Supply Kanban";
+  const heading = document.createElement("h1");
+  heading.textContent = "Open Supply Kanban in its own tab";
+  const text = document.createElement("p");
+  text.textContent = "This page can't be used inside another website.";
+  const card = document.createElement("div");
+  card.className = "reorder-card success-state";
+  card.append(heading, text, link);
+  const view = document.createElement("div");
+  view.className = "reorder-view";
+  view.append(card);
+  document.body.replaceChildren(view);
+}
 
-window.addEventListener("hashchange", render);
-window.addEventListener("DOMContentLoaded", render);
-
-if (!location.hash) {
-  location.hash = "#/board";
+if (framed) {
+  refuseFramedUse();
 } else {
-  render();
+  supplyForm.addEventListener("submit", handleSupplySubmit);
+  addSupplyBtn.addEventListener("click", () => openSupplyModal());
+
+  window.addEventListener("hashchange", render);
+  window.addEventListener("DOMContentLoaded", render);
+
+  if (!location.hash) {
+    location.hash = "#/board";
+  } else {
+    render();
+  }
 }
